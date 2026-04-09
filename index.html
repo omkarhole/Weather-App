@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Spline+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <title>Skyline Weather</title>
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <header class="panel__header">
+        <div>
+          <p class="panel__eyebrow">Conditions</p>
+          <h2 class="panel__title">Find your forecast</h2>
+        </div>
+      </header>
+
+      <form class="search" id="search-form">
+        <label class="search__label" for="city-input">City</label>
+        <div class="search__controls">
+          <input
+            class="search__input"
+            id="city-input"
+            type="text"
+            name="city"
+            placeholder="Try Mumbai, Nairobi, or Oslo"
+            autocomplete="off"
+            required
+          />
+          <button class="btn btn--primary" id="search-btn" type="submit">Search</button>
+        </div>
+        <button class="btn btn--ghost" id="geo-btn" type="button">Use my location</button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite">
+        Search for a city or use your location.
+      </p>
+
+      <section class="weather" id="weather" aria-live="polite" hidden>
+        <div class="weather__overview">
+          <div class="weather__icon" id="weather-icon" role="img" aria-label="Weather icon"></div>
+          <div class="weather__temp">
+            <span class="temp__value" id="temp">--</span>
+            <span class="temp__unit" id="temp-unit">&deg;C</span>
+          </div>
+          <div class="weather__meta">
+            <p class="weather__summary" id="summary">--</p>
+            <p class="weather__location" id="location">--</p>
+          </div>
+        </div>
+
+        <div class="weather__grid">
+          <div class="metric">
+            <span class="metric__label">Feels like</span>
+            <span class="metric__value" id="feels">--</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Humidity</span>
+            <span class="metric__value" id="humidity">--</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Wind speed</span>
+            <span class="metric__value" id="wind">--</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Local time</span>
+            <span class="metric__value" id="time">--</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
